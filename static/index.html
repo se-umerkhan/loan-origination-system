@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan Origination System</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='9' fill='%23ffc400'/><path d='M8 16 20 9l12 7z' fill='%23000'/><rect x='11' y='18' width='4' height='11' fill='%23000'/><rect x='18' y='18' width='4' height='11' fill='%23000'/><rect x='25' y='18' width='4' height='11' fill='%23000'/><rect x='8' y='30' width='24' height='3' fill='%23000'/></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div id="boot">
+  <div class="splash">
+    <svg class="logo logo-splash" viewBox="0 0 48 48" aria-hidden="true"><rect class="lg-bg" width="48" height="48" rx="12" fill="#ffc400"/><path class="lg-roof" d="M8 18.5 24 9l16 9.5z" fill="#000"/><rect class="lg-c lg-c1" x="11.5" y="28" width="5.5" height="8.5" rx="1" fill="#000"/><rect class="lg-c lg-c2" x="21.25" y="24" width="5.5" height="12.5" rx="1" fill="#000"/><rect class="lg-c lg-c3" x="31" y="20.5" width="5.5" height="16" rx="1" fill="#000"/><rect class="lg-base" x="8" y="38.5" width="32" height="3" rx="1.5" fill="#000"/></svg>
+    <div class="splash-name">Loan Origination System</div>
+    <div class="splash-sub" id="bootText">Training models</div>
+  </div>
+</div>
+
+<header class="nav"><div class="nav-in">
+  <div class="brand" data-go="lobby"><svg class="logo logo-nav" viewBox="0 0 48 48" aria-hidden="true"><rect class="lg-bg" width="48" height="48" rx="12" fill="#ffc400"/><path class="lg-roof" d="M8 18.5 24 9l16 9.5z" fill="#000"/><rect class="lg-c lg-c1" x="11.5" y="28" width="5.5" height="8.5" rx="1" fill="#000"/><rect class="lg-c lg-c2" x="21.25" y="24" width="5.5" height="12.5" rx="1" fill="#000"/><rect class="lg-c lg-c3" x="31" y="20.5" width="5.5" height="16" rx="1" fill="#000"/><rect class="lg-base" x="8" y="38.5" width="32" height="3" rx="1.5" fill="#000"/></svg><span>Loan Origination System</span></div>
+  <div class="model-toggle" id="modelSeg" title="Model used for predictions">
+    <span class="mt-label">Model</span>
+    <div class="mt-track"><div class="mt-thumb" id="mtThumb"></div>
+      <button data-m="dt" class="on">Decision Tree</button><button data-m="rf">Random Forest</button></div>
+  </div>
+</div></header>
+
+<main>
+<!-- ============================== OVERVIEW ============================== -->
+<section class="screen active" id="lobby">
+  <div class="hero">
+    <div>
+      <div class="label">Data Science · Machine Learning</div>
+      <h1>Will the bank say <span class="y">yes?</span></h1>
+      <p class="lead">A loan origination system that decides in seconds. Trained on <b id="lbRows">4,269</b> past applications, it predicts whether a new loan will be approved or rejected and explains why.</p>
+      <div class="cta">
+        <button class="btn" data-go="counter">Try a prediction</button>
+        <button class="btn ghost" data-go="lab">See the data</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b class="num" data-count="acc" data-suffix="%" data-dec="1">0</b><span>test accuracy</span></div>
+        <div class="stat"><b class="num" data-count="rows">0</b><span>applications</span></div>
+        <div class="stat"><b class="num" data-count="features">0</b><span>features</span></div>
+      </div>
+    </div>
+
+    <div class="scene-wrap">
+      <svg viewBox="0 0 600 470" aria-label="Bank scene">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#121212"/></linearGradient>
+          <linearGradient id="doorLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset="1" stop-color="#ffc400"/></linearGradient>
+          <radialGradient id="pool" cx=".5" cy="0" r=".6"><stop offset="0" stop-color="#ffc400" stop-opacity=".22"/><stop offset="1" stop-color="#ffc400" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="600" height="470" fill="url(#sky)"/>
+        <circle cx="505" cy="80" r="24" fill="#f3e7b5"/>
+        <circle cx="515" cy="72" r="22" fill="#060606"/>
+        <g class="cloud"><g fill="#1c1c1c"><ellipse cx="60" cy="120" rx="50" ry="13"/><ellipse cx="84" cy="110" rx="26" ry="14"/><ellipse cx="46" cy="112" rx="20" ry="11"/></g></g>
+
+        <!-- skyline -->
+        <g fill="#111"><rect x="0" y="262" width="58" height="140"/><rect x="52" y="228" width="44" height="174"/><rect x="100" y="286" width="60" height="116"/>
+          <rect x="444" y="250" width="48" height="152"/><rect x="488" y="210" width="54" height="192"/><rect x="540" y="276" width="60" height="126"/></g>
+        <g fill="#ffc400" id="skyWindows"></g>
+
+        <!-- ground -->
+        <rect x="0" y="398" width="600" height="72" fill="#070707"/>
+        <rect x="0" y="398" width="600" height="2" fill="#262626"/>
+        <ellipse cx="300" cy="400" rx="150" ry="14" fill="url(#pool)"/>
+        <g fill="#2a2a2a"><rect x="20" y="438" width="40" height="3"/><rect x="110" y="438" width="40" height="3"/><rect x="200" y="438" width="40" height="3"/><rect x="290" y="438" width="40" height="3"/><rect x="380" y="438" width="40" height="3"/><rect x="470" y="438" width="40" height="3"/><rect x="560" y="438" width="40" height="3"/></g>
+
+        <!-- bank -->
+        <g id="bank">
+          <rect x="150" y="382" width="300" height="16" fill="#1f1f1f"/>
+          <rect x="166" y="368" width="268" height="14" fill="#2a2a2a"/>
+          <rect x="180" y="230" width="240" height="138" fill="#161616"/>
+          <g class="door-glow"><rect x="276" y="298" width="48" height="70" rx="22" fill="url(#doorLight)"/></g>
+          <rect class="door-leaf door-l" x="278" y="300" width="22" height="68" fill="#2b2b2b"/>
+          <rect class="door-leaf door-r" x="300" y="300" width="22" height="68" fill="#323232"/>
+          <path d="M276 368V322a24 24 0 0 1 48 0v46" fill="none" stroke="#ffc400" stroke-width="2.5"/>
+          <g fill="#ffc400" opacity=".9"><rect x="254" y="262" width="12" height="20" rx="2"/><rect x="334" y="262" width="12" height="20" rx="2"/></g>
+          <g fill="#d9d9d9"><rect x="194" y="246" width="16" height="120"/><rect x="226" y="246" width="16" height="120"/><rect x="358" y="246" width="16" height="120"/><rect x="390" y="246" width="16" height="120"/></g>
+          <g fill="#ababab"><rect x="190" y="240" width="24" height="7"/><rect x="222" y="240" width="24" height="7"/><rect x="354" y="240" width="24" height="7"/><rect x="386" y="240" width="24" height="7"/></g>
+          <rect x="172" y="214" width="256" height="26" fill="#0d0d0d" stroke="#2a2a2a"/>
+          <text x="300" y="232" text-anchor="middle" fill="#ffc400" font-size="12.5" font-weight="700" letter-spacing="6" font-family="Segoe UI, sans-serif">DATA BANK</text>
+          <polygon points="164,214 300,150 436,214" fill="#121212" stroke="#ffc400" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="300" cy="190" r="16" fill="#ffc400"/>
+          <g fill="#000"><rect x="292" y="190" width="4" height="7"/><rect x="298" y="185" width="4" height="12"/><rect x="304" y="181" width="4" height="16"/></g>
+        </g>
+        <g id="coins"></g>
+
+        <g id="walkerPos" transform="translate(-60 400)">
+          <g id="walkerScale" transform="scale(.44)"><g id="walker"></g></g>
+          <g class="bubble" id="bubble" transform="translate(14 -108)">
+            <circle cx="-4" cy="18" r="3.5" fill="#ffc400"/><circle cx="3" cy="9" r="5" fill="#ffc400"/>
+            <rect x="8" y="-38" width="80" height="38" rx="10" fill="#ffc400"/>
+            <text id="bubbleText" x="48" y="-13" text-anchor="middle" font-size="16" font-weight="800" fill="#000" font-family="Segoe UI, sans-serif">Rs ?</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="block" id="models">
+  <div class="sec-head">
+    <div>
+      <div class="label">Models</div>
+      <h2>Decision Tree vs Random Forest</h2>
+      <p>Both learned from 3,415 applications and were then tested on 854 applications they had never seen.</p>
+    </div>
+  </div>
+  <div class="models-grid" id="modelCards"></div>
+  <div class="charts">
+    <div class="card span-7">
+      <div class="card-title"><h3>The 854 test applicants</h3>
+        <span class="tag y" id="gridModel">Decision Tree</span></div>
+      <div class="legend" style="margin-top:8px"><span><i style="background:#ffc400"></i>Correctly approved</span><span><i style="background:#2e2e2e"></i>Correctly rejected</span><span><i style="background:#ef4444"></i>Mistake</span></div>
+      <div class="test-grid" id="testGrid"></div>
+      <div class="note" id="gridNote"></div>
+    </div>
+    <div class="card span-5">
+      <div class="card-title"><h3>Feature importance</h3>
+        <span class="tag y" id="impModel">Decision Tree</span></div>
+      <div class="card-sub">How much each feature helped the model decide.</div>
+      <div class="hbars" id="impBars"></div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- ============================== DATA LAB ============================== -->
+<section class="screen" id="lab">
+  <div class="sec-head">
+    <div>
+      <div class="label">Data Lab</div>
+      <h2>From raw data to a trained model</h2>
+      <p>The eight steps from our notebook. Click a step to see what happened to the data, or press Run to replay all of them.</p>
+    </div>
+  </div>
+  <div class="lab-top">
+    <div class="card">
+      <div class="card-title"><h3>Pipeline</h3><span class="tag" id="pipeState">8 steps</span></div>
+      <div class="steps" id="steps"><div class="rail" id="rail"></div></div>
+      <div class="pipe-foot"><button class="btn" id="runPipe">Run pipeline</button></div>
+    </div>
+    <div class="card inspector">
+      <div class="insp-head"><div><div class="label" id="inspTag">Step 1</div><h3 id="inspTitle"></h3></div><span class="tag" id="inspShape"></span></div>
+      <div class="insp-body" id="inspBody"></div>
+    </div>
+  </div>
+  <div class="charts" id="charts"></div>
+</section>
+
+<!-- ============================== PREDICT ============================== -->
+<section class="screen" id="counter">
+  <div class="sec-head">
+    <div>
+      <div class="label">Predict</div>
+      <h2>Submit an application</h2>
+      <p>Change the inputs, then press Submit. With live mode on, the meter updates as you move the sliders.</p>
+    </div>
+    <label class="switch"><input type="checkbox" id="liveToggle" checked><span class="knob"></span>Live mode</label>
+  </div>
+
+  <div class="counter">
+    <div class="card form-card">
+      <div class="presets">
+        <button class="preset" data-preset="dream">Strong case</button>
+        <button class="preset" data-preset="risky">Weak case</button>
+        <button class="preset" data-preset="real">Real test case</button>
+      </div>
+      <div id="form"></div>
+      <button class="btn wide" id="submitBtn">Submit application</button>
+    </div>
+
+    <div class="stage-col">
+      <div class="stage" id="stage">
+        <svg viewBox="0 0 760 470" id="counterSvg" aria-label="Bank counter">
+          <defs>
+            <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0a0a"/><stop offset="1" stop-color="#141414"/></linearGradient>
+            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset=".5" stop-color="#fff" stop-opacity=".015"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+          </defs>
+          <rect width="760" height="470" fill="url(#wall)"/>
+          <line x1="0" y1="330" x2="360" y2="330" stroke="#1b1b1b" stroke-width="2"/>
+          <!-- wall chart -->
+          <g transform="translate(232 96)">
+            <rect width="132" height="96" rx="6" fill="#050505" stroke="#2a2a2a" stroke-width="2"/>
+            <text x="12" y="20" fill="#7a7a7a" font-size="9" font-weight="700" letter-spacing="1" font-family="Segoe UI">APPROVAL BY CIBIL</text>
+            <g id="wallBars"></g>
+          </g>
+          <!-- display -->
+          <rect x="470" y="40" width="190" height="30" rx="5" fill="#000" stroke="#2a2a2a" stroke-width="2"/>
+          <text id="led" x="565" y="60" text-anchor="middle" fill="#ffc400" font-size="13" font-weight="700" letter-spacing="2" font-family="Consolas, monospace">NEXT CUSTOMER</text>
+          <!-- robot teller -->
+          <g id="robot">
+            <line x1="565" y1="102" x2="565" y2="122" stroke="#9a9a9a" stroke-width="4"/>
+            <circle class="antenna-light" cx="565" cy="98" r="6" fill="#ffc400"/>
+            <rect x="505" y="190" width="120" height="90" rx="22" fill="#8c8c8c"/>
+            <rect x="540" y="205" width="50" height="30" rx="6" fill="#6b6b6b"/>
+            <rect x="515" y="120" width="100" height="78" rx="20" fill="#dcdcdc"/>
+            <rect x="526" y="132" width="78" height="52" rx="12" fill="#000"/>
+            <g fill="#ffc400"><rect class="blinker" x="543" y="146" width="11" height="16" rx="4"/><rect class="blinker" x="576" y="146" width="11" height="16" rx="4"/></g>
+            <path id="robotMouth" d="M552 172 Q565 178 578 172" stroke="#ffc400" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="512" cy="160" r="6" fill="#9a9a9a"/><circle cx="618" cy="160" r="6" fill="#9a9a9a"/>
+          </g>
+          <rect x="380" y="86" width="350" height="186" rx="10" fill="url(#glass)" stroke="#2f2f2f" stroke-width="2"/>
+          <!-- desk -->
+          <rect x="360" y="276" width="400" height="194" fill="#111"/>
+          <rect x="350" y="264" width="420" height="12" rx="3" fill="#ffc400"/>
+          <rect x="525" y="266" width="80" height="5" rx="2" fill="#000"/>
+          <text x="450" y="350" fill="#3a3a3a" font-size="13" font-weight="800" letter-spacing="4" font-family="Segoe UI">LOANS</text>
+          <rect x="0" y="440" width="360" height="30" fill="#060606"/>
+          <!-- queue posts -->
+          <g><rect x="40" y="330" width="6" height="110" fill="#ffc400"/><circle cx="43" cy="327" r="7" fill="#ffc400"/><rect x="28" y="438" width="30" height="4" rx="2" fill="#ffc400"/>
+             <path d="M46 340 Q79 368 110 340" stroke="#444" stroke-width="5" fill="none"/>
+             <rect x="108" y="330" width="6" height="110" fill="#ffc400"/><circle cx="111" cy="327" r="7" fill="#ffc400"/><rect x="96" y="438" width="30" height="4" rx="2" fill="#ffc400"/></g>
+          <!-- rain cloud -->
+          <g class="rain-cloud" transform="translate(230 170)">
+            <g fill="#3a3a3a"><ellipse cx="0" cy="0" rx="44" ry="17"/><ellipse cx="-20" cy="-10" rx="21" ry="17"/><ellipse cx="14" cy="-15" rx="25" ry="19"/></g>
+            <g stroke="#8a8a8a" stroke-width="2.5" stroke-linecap="round">
+              <line class="drop" x1="-24" y1="20" x2="-26" y2="29"/><line class="drop" x1="-6" y1="22" x2="-8" y2="31" style="animation-delay:.3s"/>
+              <line class="drop" x1="12" y1="20" x2="10" y2="29" style="animation-delay:.55s"/><line class="drop" x1="28" y1="18" x2="26" y2="27" style="animation-delay:.15s"/>
+            </g>
+          </g>
+          <g transform="translate(230 446) scale(1.22)"><g id="applicant"></g></g>
+          <g id="doc" opacity="0">
+            <rect x="-15" y="-20" width="30" height="40" rx="3" fill="#f2f2f2"/>
+            <g stroke="#bdbdbd" stroke-width="2.2" stroke-linecap="round"><line x1="-8" y1="-10" x2="8" y2="-10"/><line x1="-8" y1="-3" x2="8" y2="-3"/><line x1="-8" y1="4" x2="3" y2="4"/></g>
+            <rect x="2" y="9" width="8" height="6" fill="#ffc400"/>
+          </g>
+        </svg>
+        <div class="gauge-box">
+          <svg viewBox="0 0 150 80">
+            <path d="M15 72 A60 60 0 0 1 135 72" fill="none" stroke="#262626" stroke-width="10" stroke-linecap="round"/>
+            <path id="gaugeArc" d="M15 72 A60 60 0 0 1 135 72" fill="none" stroke="#ffc400" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" style="transition:stroke-dashoffset .7s cubic-bezier(.16,1,.3,1)"/>
+            <g id="needle" style="transform: rotate(-90deg)"><line x1="75" y1="72" x2="75" y2="24" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+            <circle cx="75" cy="72" r="5" fill="#fff"/>
+          </svg>
+          <div class="gv" id="gaugeVal">--</div>
+          <small>forest votes to approve</small>
+        </div>
+        <div class="stamp" id="stamp">APPROVED</div>
+        <div class="processing" id="processing"><h4>Processing</h4><div id="procSteps"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><h3>What the model receives</h3><span class="tag">1 row × 9 features</span></div>
+        <div class="card-sub">Your inputs after feature engineering and encoding. This row goes into <code>model.predict()</code>.</div>
+        <div class="vec" id="vec"></div>
+      </div>
+    </div>
+  </div>
+  <div class="results" id="results"></div>
+</section>
+</main>
+
+<nav class="dock" id="dock">
+  <svg class="dock-line" viewBox="0 0 380 128"><path d="M78 74 Q190 6 302 74" fill="none" stroke="#262626" stroke-width="1.5" stroke-dasharray="3 5"/></svg>
+  <button class="dtab active" data-go="lobby" style="--px:78px;--py:74px"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="lb">Overview</span></button>
+  <button class="dtab" data-go="counter" style="--px:190px;--py:40px"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8.5 15l2.5 2.5 4.5-5"/></svg></span><span class="lb">Predict</span></button>
+  <button class="dtab" data-go="lab" style="--px:302px;--py:74px"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg></span><span class="lb">Data Lab</span></button>
+</nav>
+<div class="tip" id="tip"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
