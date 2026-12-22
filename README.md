@@ -51,7 +51,3 @@ The Decision Tree was selected as the final model: it made 15 mistakes on 854 te
 ├── screenshots/                     # README images
 └── requirements.txt
 ```
-
-## Dataset
-
-[Loan Approval Prediction Dataset](https://www.kaggle.com/datasets/architsharma01/loan-approval-prediction-dataset) (Kaggle)
